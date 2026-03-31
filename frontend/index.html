@@ -1,38 +1,51 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>About Me</title>
+    <meta charset="UTF-8">
+    <title>DevOps Project - Profile</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; line-height: 1.6; }
+        .profile-card { border: 1px solid #ccc; padding: 20px; border-radius: 8px; background: #f9f9f9; }
+        .app-section { margin-top: 30px; padding: 20px; border: 1px solid #007bff; border-radius: 8px; }
+    </style>
 </head>
 <body>
-    <div id="about">
-        <h1>Trang thông tin cá nhân</h1>
-        <p>Họ tên: **Nguyễn Văn A** (Sửa tên bạn vào)</p>
-        <p>MSSV: **12345678**</p>
-        <p>Lớp: **DevOps-01**</p>
+    <div class="profile-card">
+        <h2>Thông tin sinh viên</h2>
+        <p><strong>Họ tên:</strong> Nguyễn Văn A</p>
+        <p><strong>MSSV:</strong> 21000000</p>
+        <p><strong>Lớp:</strong> 21DTH01</p>
     </div>
-    <hr>
-    <div id="app">
-        <input type="text" id="itemName" placeholder="Nhập tên dữ liệu">
-        <button onclick="addItem()">Thêm vào DB</button>
-        <ul id="list"></ul>
+
+    <div class="app-section">
+        <h3>Quản lý bệnh nhân</h3>
+        <input type="text" id="pName" placeholder="Tên bệnh nhân">
+        <input type="number" id="pAge" placeholder="Tuổi">
+        <button onclick="addPatient()">Thêm mới</button>
+        <ul id="patientList"></ul>
     </div>
 
     <script>
-        async function loadItems() {
-            const res = await fetch('http://localhost:5000/api/items');
+        const API_URL = "http://localhost:5000/api/patients";
+
+        async function fetchPatients() {
+            const res = await fetch(API_URL);
             const data = await res.json();
-            document.getElementById('list').innerHTML = data.map(i => `<li>${i.name}</li>`).join('');
+            const list = document.getElementById('patientList');
+            list.innerHTML = data.map(p => `<li>${p.name} - ${p.age} tuổi</li>`).join('');
         }
-        async function addItem() {
-            const name = document.getElementById('itemName').value;
-            await fetch('http://localhost:5000/api/items', {
+
+        async function addPatient() {
+            const name = document.getElementById('pName').value;
+            const age = document.getElementById('pAge').value;
+            await fetch(API_URL, {
                 method: 'POST',
-                headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({name})
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, age })
             });
-            loadItems();
+            fetchPatients();
         }
-        loadItems();
+        fetchPatients();
     </script>
 </body>
 </html>
