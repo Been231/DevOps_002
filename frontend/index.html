@@ -2,49 +2,244 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DevOps Project - Profile</title>
     <style>
-        body { font-family: sans-serif; margin: 40px; line-height: 1.6; }
-        .profile-card { border: 1px solid #ccc; padding: 20px; border-radius: 8px; background: #f9f9f9; }
-        .app-section { margin-top: 30px; padding: 20px; border: 1px solid #007bff; border-radius: 8px; }
+        /* Toàn bộ trang */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* Container chính */
+        .main-container {
+            width: 100%;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        /* 3.1 Trang thông tin cá nhân (Profile Card) */
+        .profile-card {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            margin-bottom: 30px;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            color: #fff;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .profile-header h2 {
+            margin: 0;
+            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .profile-info {
+            padding: 30px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #555;
+            font-size: 16px;
+        }
+
+        .info-value {
+            color: #007bff;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        /* Phần quản lý dữ liệu (Dữ liệu thực) */
+        .app-section {
+            background: #fff;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .app-section h3 {
+            margin-top: 0;
+            color: #0056b3;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+        button {
+            padding: 12px 25px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            background: #f8f9fa;
+            border: 1px solid #eee;
+            margin-bottom: 10px;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        li:hover {
+            background: #e9ecef;
+        }
+
+        .patient-name {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .patient-age {
+            color: #777;
+            font-size: 14px;
+        }
+
     </style>
 </head>
 <body>
-    <div class="profile-card">
-        <h2>Thông tin sinh viên</h2>
-        <p><strong>Họ tên:</strong> Nguyễn Văn A</p>
-        <p><strong>MSSV:</strong> 21000000</p>
-        <p><strong>Lớp:</strong> 21DTH01</p>
-    </div>
+    <div class="main-container">
+        <div class="profile-card">
+            <div class="profile-header">
+                <h2>Thông tin sinh viên</h2>
+            </div>
+            <div class="profile-info">
+                <div class="info-item">
+                    <span class="info-label">Họ và tên:</span>
+                    <span class="info-value">Nguyễn Nguyên Tài</span> </div>
+                <div class="info-item">
+                    <span class="info-label">Mã số sinh viên:</span>
+                    <span class="info-value">2251220174</span> </div>
+                <div class="info-item">
+                    <span class="info-label">Lớp:</span>
+                    <span class="info-value">22CT4</span> </div>
+            </div>
+        </div>
 
-    <div class="app-section">
-        <h3>Quản lý bệnh nhân</h3>
-        <input type="text" id="pName" placeholder="Tên bệnh nhân">
-        <input type="number" id="pAge" placeholder="Tuổi">
-        <button onclick="addPatient()">Thêm mới</button>
-        <ul id="patientList"></ul>
+        <div class="app-section">
+            <h3>Quản lý sinh viên</h3>
+            <div class="input-group">
+                <input type="text" id="pName" placeholder="Tên sinh viên">
+                <input type="number" id="pAge" placeholder="Tuổi">
+                <button onclick="addPatient()">Thêm mới</button>
+            </div>
+            <ul id="patientList"></ul>
+        </div>
     </div>
 
     <script>
+        // Gọi tới Backend (localhost:5000)
         const API_URL = "http://localhost:5000/api/patients";
 
+        // Hàm lấy dữ liệu
         async function fetchPatients() {
-            const res = await fetch(API_URL);
-            const data = await res.json();
-            const list = document.getElementById('patientList');
-            list.innerHTML = data.map(p => `<li>${p.name} - ${p.age} tuổi</li>`).join('');
+            try {
+                const res = await fetch(API_URL);
+                const data = await res.json();
+                const list = document.getElementById('patientList');
+                list.innerHTML = data.map(p => `
+                    <li>
+                        <span class="patient-name">${p.name}</span>
+                        <span class="patient-age">${p.age} tuổi</span>
+                    </li>
+                `).join('');
+            } catch (error) {
+                console.error("❌ Error fetching patients:", error);
+            }
         }
 
+        // Hàm thêm dữ liệu (Real-time)
         async function addPatient() {
             const name = document.getElementById('pName').value;
             const age = document.getElementById('pAge').value;
-            await fetch(API_URL, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ name, age })
-            });
-            fetchPatients();
+            if (!name || !age) {
+                alert("Vui lòng nhập đầy đủ thông tin!");
+                return;
+            }
+            try {
+                await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, age })
+                });
+                document.getElementById('pName').value = '';
+                document.getElementById('pAge').value = '';
+                fetchPatients(); // Tải lại danh sách
+            } catch (error) {
+                console.error("❌ Error adding patient:", error);
+            }
         }
+        
+        // Chạy lần đầu
         fetchPatients();
     </script>
 </body>
